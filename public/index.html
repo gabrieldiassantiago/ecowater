@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWater AI - Análise Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <div class="logo-icon">💧</div>
+            <h1>EcoWater AI</h1>
+            <p>Transforme sua conta de água em economia real.</p>
+        </header>
+
+        <section class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <div class="icon-upload">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                </div>
+                <p class="drop-text">Arraste sua conta aqui ou <span>clique para enviar</span></p>
+                <p class="file-info" id="fileInfo"></p>
+            </div>
+
+            <button id="analyzeBtn" class="btn-primary" disabled>
+                <span class="btn-text">Analisar Conta</span>
+                <div class="loader" hidden></div>
+            </button>
+        </section>
+
+        <section class="result-section hidden" id="resultSection">
+            <div class="result-header">
+                <h2>Análise Completa</h2>
+                <button id="newAnalysisBtn" class="btn-text">Nova Análise</button>
+            </div>
+            <div class="markdown-content" id="resultContent">
+                <!-- O resultado do Gemini vai aqui -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
